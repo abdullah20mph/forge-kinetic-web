@@ -71,7 +71,7 @@ export const Navigation = () => {
             >
               {/* Logo Image */}
               <img 
-                src="/logo.png" 
+                src="/Agentum%20Ai-01.png" 
                 alt="Agentum AI" 
                 className="h-8 sm:h-10 w-auto object-contain"
                 onError={(e) => {
