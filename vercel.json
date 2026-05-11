@@ -2,7 +2,15 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "https://agentum-blog.vercel.app/blog"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://agentum-blog.vercel.app/blog/:path*"
+    },
     { "source": "/api/automation-guide", "destination": "/api/automation-guide.mjs" },
     { "source": "/(.*)", "destination": "/" }
   ]
-} 
+}

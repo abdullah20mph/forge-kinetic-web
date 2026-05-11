@@ -47,8 +47,7 @@ export const Navigation = () => {
     { name: 'AI Services', href: '/ai-services' },         // new AI Services page
     { name: 'AI Automation Guide', href: '/automation-guide' }, // new link to guide page
     { name: 'Use Cases', href: '/portfolio' },          // more descriptive than "Portfolio"
-    // { name: 'Blog', href: '/blog' },                         // keep if you're publishing thought leadership
-    // { name: 'Our Mission', href: '/about' },                    // hidden from navigation but route still exists
+    { name: 'Blog', href: '/blog' },                         // link to the new headless blog
     { name: 'Career', href: '/careers' },                 // friendlier than "Careers"
     { name: 'Contact Us', href: '/contact' },                  // CTA-driven
   ];
@@ -90,18 +89,32 @@ export const Navigation = () => {
               </span>
             </Link>
 
-            {/* Desktop nav */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className="text-white/80 hover:text-white transition-colors duration-300 relative group text-sm lg:text-base"
-                >
-                  {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const isBlog = item.href === '/blog';
+                if (isBlog) {
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="text-white/80 hover:text-white transition-colors duration-300 relative group text-sm lg:text-base"
+                    >
+                      {item.name}
+                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className="text-white/80 hover:text-white transition-colors duration-300 relative group text-sm lg:text-base"
+                  >
+                    {item.name}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Get Started */}
@@ -134,16 +147,31 @@ export const Navigation = () => {
           isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         } flex flex-col items-center justify-center space-y-6`}
       >
-        {navItems.map((item) => (
-          <Link
-            key={item.name}
-            to={item.href}
-            className="text-white text-xl hover:text-blue-400 transition-colors duration-300"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            {item.name}
-          </Link>
-        ))}
+        {navItems.map((item) => {
+          const isBlog = item.href === '/blog';
+          if (isBlog) {
+            return (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-white text-xl hover:text-blue-400 transition-colors duration-300"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {item.name}
+              </a>
+            );
+          }
+          return (
+            <Link
+              key={item.name}
+              to={item.href}
+              className="text-white text-xl hover:text-blue-400 transition-colors duration-300"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {item.name}
+            </Link>
+          );
+        })}
         <Button
           onClick={handleGetStarted}
           className="mt-4 bg-blue-500 hover:bg-blue-600 transition-all duration-300 text-lg"
